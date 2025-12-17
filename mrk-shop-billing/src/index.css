@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased;
+  }
+}
+
+@layer components {
+  /* Professional Card Style */
+  .card {
+    @apply bg-white p-6 rounded-xl shadow-sm border border-slate-200;
+  }
+  
+  /* Modern Input Field */
+  .input-field {
+    @apply w-full px-4 py-2.5 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all text-sm;
+  }
+
+  /* Primary Action Button */
+  .btn-primary {
+    @apply bg-indigo-600 text-white px-5 py-2.5 rounded-lg hover:bg-indigo-700 font-medium transition-colors shadow-sm text-sm flex items-center gap-2 justify-center;
+  }
+
+  /* Secondary/Danger Button */
+  .btn-danger {
+    @apply bg-white text-rose-600 border border-rose-200 px-4 py-2 rounded-lg hover:bg-rose-50 font-medium transition-colors text-sm;
+  }
+  
+  /* Table Styles */
+  .table-container {
+    @apply overflow-hidden rounded-xl border border-slate-200 shadow-sm bg-white;
+  }
+  .table-header {
+    @apply bg-slate-50 text-slate-500 text-xs uppercase font-semibold tracking-wider text-left px-6 py-3 border-b border-slate-200;
+  }
+  .table-row {
+    @apply border-b border-slate-100 hover:bg-slate-50 transition-colors;
+  }
+  .table-cell {
+    @apply px-6 py-4 text-sm text-slate-600;
+  }
+}
+
+/* Print Overrides (Keep this at the bottom) */
+@media print {
+  .no-print, aside, nav, button { display: none !important; }
+  body, #root, main, .flex { display: block !important; height: auto !important; background: white !important; }
+  .invoice-container { width: 100% !important; box-shadow: none !important; position: absolute; top: 0; left: 0; }
+  .print-only { display: flex !important; }
+}
+@media print {
+  .no-print, .navbar, .modal { display: none !important; }
+  body, #root, .container, .row, .col { padding: 0 !important; margin: 0 !important; background: white !important; }
+  .invoice-container { width: 100% !important; flex: 0 0 100% !important; max-width: 100% !important; }
+  .card { border: none !important; shadow: none !important; }
+}
